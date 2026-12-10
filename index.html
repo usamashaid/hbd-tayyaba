@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff2f5" />
+  <title>A Special Question for Tayyaba Zoni</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <div class="decor decor-left" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="decor decor-right" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="app-shell">
+    <section class="screen active" id="welcomeScreen" aria-labelledby="welcomeTitle">
+      <div class="card welcome-card">
+        <div class="heart-badge" aria-hidden="true">♥</div>
+        <p class="eyebrow">A little question for</p>
+        <h1 id="welcomeTitle">Tayyaba Zoni</h1>
+        <p class="intro">There is something special I would love to ask you.</p>
+        <button class="primary-btn" id="startBtn">Open it <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="friendScreen" aria-labelledby="friendTitle">
+      <div class="card">
+        <p class="step-label">01 · The question</p>
+        <h2 id="friendTitle">Would you like to be my friend?</h2>
+        <p class="helper">Choose the answer that feels right to you.</p>
+        <div class="choice-row">
+          <button class="choice-btn yes-choice" data-answer="yes">
+            <span class="choice-icon">♥</span>
+            <strong>Yes, of course</strong>
+            <small>I would love to</small>
+          </button>
+          <button class="choice-btn no-choice" data-answer="no">
+            <span class="choice-icon">♡</span>
+            <strong>Not right now</strong>
+            <small>Maybe another time</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="politeScreen" aria-labelledby="politeTitle">
+      <div class="card">
+        <div class="heart-badge soft" aria-hidden="true">♡</div>
+        <p class="step-label">Thank you</p>
+        <h2 id="politeTitle">I respect your answer.</h2>
+        <p class="intro">No pressure at all. Thank you for being honest and kind.</p>
+        <button class="primary-btn" id="sendNoBtn">Send my response</button>
+      </div>
+    </section>
+
+    <section class="screen" id="sureScreen" aria-labelledby="sureTitle">
+      <div class="card">
+        <div class="heart-badge soft" aria-hidden="true">?</div>
+        <p class="step-label">One more moment</p>
+        <h2 id="sureTitle">Are you sure you want to say not right now?</h2>
+        <p class="helper">Take your time. You can still choose what feels right.</p>
+        <div class="choice-row">
+          <button class="choice-btn" id="sureYesBtn">
+            <span class="choice-icon">♥</span>
+            <strong>Yes, I'm sure</strong>
+            <small>Keep my answer</small>
+          </button>
+          <button class="choice-btn" id="sureReconsiderBtn">
+            <span class="choice-icon">♡</span>
+            <strong>Let me reconsider</strong>
+            <small>I would like to answer again</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="reaskScreen" aria-labelledby="reaskTitle">
+      <div class="card">
+        <p class="step-label">02 · Please reconsider</p>
+        <h2 id="reaskTitle">You mean a lot to me. Would you still say yes and be my friend?</h2>
+        <p class="helper">You are already one of the people I would be happiest to know more.</p>
+        <button class="primary-btn" id="reaskYesBtn">Okay, then... <span>♥</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="dateScreen" aria-labelledby="dateTitle">
+      <div class="card">
+        <p class="step-label">02 · Plan a day</p>
+        <h2 id="dateTitle">When would you like to meet?</h2>
+        <p class="helper">Pick a date that works for you.</p>
+        <label class="date-field" for="dateInput">
+          <span>Our date</span>
+          <input id="dateInput" type="date" required />
+        </label>
+        <button class="primary-btn" id="dateNextBtn" disabled>Choose a place <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="placeScreen" aria-labelledby="placeTitle">
+      <div class="card place-card">
+        <p class="step-label">03 · Pick a place</p>
+        <h2 id="placeTitle">Where should we go?</h2>
+        <p class="helper">All places are in Gujranwala, Punjab, Pakistan.</p>
+        <div class="place-grid">
+          <button class="place-btn" data-place="Deliciaa Cafe, Gujranwala">
+            <span class="place-icon">☕</span>
+            <strong>Deliciaa Cafe</strong>
+            <small>Gujranwala</small>
+          </button>
+          <button class="place-btn" data-place="Urban Cafe, Gujranwala">
+            <span class="place-icon">🍰</span>
+            <strong>Urban Cafe</strong>
+            <small>Gujranwala</small>
+          </button>
+          <button class="place-btn" data-place="Coffee Time, Gujranwala">
+            <span class="place-icon">🥐</span>
+            <strong>Coffee Time</strong>
+            <small>Gujranwala</small>
+          </button>
+          <button class="place-btn" data-place="The Cafe Lounge, Gujranwala">
+            <span class="place-icon">🍹</span>
+            <strong>The Cafe Lounge</strong>
+            <small>Gujranwala</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="finalScreen" aria-labelledby="finalTitle">
+      <div class="card final-card">
+        <div class="heart-badge" aria-hidden="true">♥</div>
+        <p class="step-label">Your choices</p>
+        <h2 id="finalTitle">It is confirmed.</h2>
+        <div class="summary">
+          <div><span>Name</span><strong>Tayyaba Zoni</strong></div>
+          <div><span>Friend?</span><strong id="summaryFriend">Yes</strong></div>
+          <div><span>Date</span><strong id="summaryDate"></strong></div>
+          <div><span>Place</span><strong id="summaryPlace"></strong></div>
+        </div>
+        <p class="helper" id="sendStatus" role="status" aria-live="polite"></p>
+        <button class="primary-btn" id="emailBtn">Save <span>✓</span></button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
